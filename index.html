@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIFV ESPORTS MEXICO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255, 0, 0, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 0, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(10, 10, 10, 0.9) 0%, #0a0a0a 100%);
+            background-attachment: fixed;
+        }
+        .main-header {
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000;
+        }
+        .nav-btn {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background-color: #ff0000;
+            color: #0a0a0a;
+            border-color: #ff3333;
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px #ff0000;
+        }
+        .card {
+            background-color: rgba(20, 20, 20, 0.8);
+            border: 1px solid #ff0000;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+        .modal-backdrop {
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: #141414;
+            border: 2px solid #ff0000;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .form-input, .form-select, .form-textarea {
+            background-color: #1a1a1a;
+            border: 1px solid #555;
+            color: #e0e0e0;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #ff0000;
+            box-shadow: 0 0 10px rgba(255,0,0,0.5);
+        }
+        .btn-primary {
+            background-color: #ff0000;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #cc0000;
+            box-shadow: 0 0 15px #ff0000;
+        }
+        .btn-secondary {
+            background-color: #444;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #666;
+        }
+        .btn-danger {
+            background-color: #990000;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .btn-danger:hover {
+            background-color: #cc0000;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #ff0000; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cc0000; }
+    </style>
+</head>
+<body class="min-h-screen text-gray-200">
+
+    <!-- Header -->
+    <header class="bg-black/80 backdrop-blur-sm p-4 sticky top-0 z-50 border-b-2 border-red-900">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold main-header text-white">AIFV ESPORTS MEXICO</h1>
+            <nav class="hidden md:flex space-x-2">
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold active" data-page="home">INICIO</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold" data-page="ligas">LIGAS</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold" data-page="mejores-equipos">MEJORES EQUIPOS</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold" data-page="mejores-jugadores">MEJORES JUGADORES</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold" data-page="convocados">CONVOCADOS</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold" data-page="noticias">NOTICIAS</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold" data-page="admin">ADMIN</button>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden mt-4">
+            <nav class="flex flex-col space-y-2">
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold text-left active" data-page="home">INICIO</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold text-left" data-page="ligas">LIGAS</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold text-left" data-page="mejores-equipos">MEJORES EQUIPOS</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold text-left" data-page="mejores-jugadores">MEJORES JUGADORES</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold text-left" data-page="convocados">CONVOCADOS</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold text-left" data-page="noticias">NOTICIAS</button>
+                <button class="nav-btn px-4 py-2 rounded-lg font-semibold text-left" data-page="admin">ADMIN</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container mx-auto p-4 md:p-8"></main>
+    
+    <!-- Modals Container -->
+    <div id="modal-container"></div>
+    
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop">
+        <div class="modal-content rounded-lg shadow-xl p-8 w-full max-w-sm">
+            <h2 class="text-2xl font-bold mb-6 text-center text-red-500">ACCESO ADMIN</h2>
+            <form id="admin-login-form">
+                <div class="mb-4">
+                    <label for="username" class="block text-sm font-medium mb-2">Usuario</label>
+                    <input type="text" id="username" class="form-input w-full p-2 rounded-md" value="PLMX">
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium mb-2">Contraseña</label>
+                    <input type="password" id="password" class="form-input w-full p-2 rounded-md" value="123456">
+                </div>
+                <p id="login-error" class="text-red-500 text-sm mb-4 hidden">Usuario o contraseña incorrectos.</p>
+                <div class="flex items-center justify-between">
+                    <button type="submit" class="btn-primary font-bold py-2 px-4 rounded-md w-full">Entrar</button>
+                    <button type="button" id="close-login-modal" class="btn-secondary font-bold py-2 px-4 rounded-md ml-4">Cerrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- DATABASE SIMULATION ---
+        const db = {
+            ligas: [{
+                id: 1, type: 'Liga', nombre: "Liga MX Clausura", temporada: "2025", logo: 'https://placehold.co/100x100/ff0000/white?text=LMX',
+                equipos: [
+                    { clubId: 1, nombre: 'Club América', pj: 17, g: 12, e: 3, p: 2, gf: 35, gc: 15, pts: 39 },
+                    { clubId: 2, nombre: 'Cruz Azul', pj: 17, g: 11, e: 4, p: 2, gf: 30, gc: 12, pts: 37 },
+                    { clubId: 3, nombre: 'Pumas UNAM', pj: 17, g: 10, e: 5, p: 2, gf: 28, gc: 18, pts: 35 },
+                ],
+                goleadores: [{ jugadorId: 101, nombre: 'J. Quiñones', equipo: 'Club América', goles: 12 },{ jugadorId: 102, nombre: 'A. Sepúlveda', equipo: 'Cruz Azul', goles: 10 },],
+                asistencias: [{ jugadorId: 103, nombre: 'D. Valdés', equipo: 'Club América', asistencias: 9 },{ jugadorId: 104, nombre: 'U. Antuna', equipo: 'Cruz Azul', asistencias: 8 },],
+                // Datos del calendario con estructura mejorada para estadísticas
+                calendario: [{ 
+                    id: 1, jornada: 1, fecha: '2025-01-10', hora: '20:00', local: 'Club América', visitante: 'Cruz Azul', marcador: '2-1', 
+                    goles: [{jugador: 'J. Quiñones', equipo: 'Club América', jugadorId: 101}, {jugador: 'Dummy Goleador', equipo: 'Club América', jugadorId: 998}], 
+                    asistencias: [{jugador: 'D. Valdés', equipo: 'Club América', jugadorId: 103}], 
+                    jugadorDelPartido: { nombre: 'J. Quiñones', equipo: 'Club América', jugadorId: 101 } 
+                },{ 
+                    id: 2, jornada: 1, fecha: '2025-01-11', hora: '19:00', local: 'Pumas UNAM', visitante: 'Tigres UANL', marcador: '1-1', 
+                    goles: [{jugador: 'Dummy Goleador', equipo: 'Pumas UNAM', jugadorId: 999}, {jugador: 'Dummy Goleador', equipo: 'Tigres UANL', jugadorId: 997}], 
+                    asistencias: [], 
+                    jugadorDelPartido: null 
+                },]
+            }],
+            mejoresEquipos: [{ id: 1, nombre: 'Real Madrid Esports', ganados: 150, empatados: 30, perdidos: 20, titulos: 12, logo: 'https://placehold.co/100x100/ffffff/000000?text=RME' },{ id: 2, nombre: 'FC Barcelona Esports', ganados: 140, empatados: 35, perdidos: 25, titulos: 10, logo: 'https://placehold.co/100x100/004d98/ed1c24?text=FCB' }],
+            mejoresJugadores: [{ id: 1, idConsola: 'CR7_TheGoat', plataforma: 'PS5', goles: 500, asistencias: 150, titulos: 15, juegosJugados: 600 },{ id: 2, idConsola: 'Messi_Magic10', plataforma: 'Xbox', goles: 480, asistencias: 200, titulos: 14, juegosJugados: 590 }],
+            convocados: [{ id: 1, idConsola: 'MemoOchoa_MEX', posicion: 'GK' },{ id: 2, idConsola: 'RafaMarquez_Legend', posicion: 'DFI' },{ id: 3, idConsola: 'ChuckyLozano_7', posicion: 'ED' },],
+            noticias: [{ id: 1, club: 'AIFV Esports', autor: 'Admin', titulo: '¡Arranca la nueva temporada!', subtitulo: 'Todas las escuadras listas para competir.', nota: 'La temporada 2025 de la Liga AIFV promete ser la más emocionante hasta la fecha. Con nuevos fichajes y equipos reforzados, la lucha por el título estará más reñida que nunca.'},{ id: 2, club: 'General', autor: 'Javier Hernández', titulo: 'Nuevas reglas de Fair Play', subtitulo: 'Se implementarán cambios en el reglamento.', nota: 'Para fomentar la competitividad y el juego limpio, la administración de la liga ha anunciado un nuevo conjunto de reglas que entrarán en vigor a partir de la jornada 3.'},],
+            clubes: [
+                { id: 1, nombre: 'Club América', logo: 'https://placehold.co/100x100/002855/E8C400?text=CA'},
+                { id: 2, nombre: 'Cruz Azul', logo: 'https://placehold.co/100x100/003087/ffffff?text=CAZ'},
+                { id: 3, nombre: 'Pumas UNAM', logo: 'https://placehold.co/100x100/001E4D/B38728?text=PUM'},
+                { id: 4, nombre: 'Tigres UANL', logo: 'https://placehold.co/100x100/002d62/e5e5e5?text=TIG'},
+            ],
+            jugadores: [
+                { id: 101, idConsola: 'J_Quinones_9', clubId: 1, posicion: 'DC'},
+                { id: 102, idConsola: 'A_Sepulveda_21', clubId: 2, posicion: 'DC'},
+                { id: 103, idConsola: 'D_Valdes_10', clubId: 1, posicion: 'MCO'},
+                { id: 104, idConsola: 'U_Antuna_7', clubId: 2, posicion: 'ED'},
+                { id: 105, idConsola: 'FreeAgent_01', clubId: null, posicion: 'MC'},
+                { id: 998, idConsola: 'H_Martin_20', clubId: 1, posicion: 'DC'}, // Dummy player for América
+                { id: 999, idConsola: 'Player_Pumas', clubId: 3, posicion: 'DC'}, // Dummy player for Pumas
+                { id: 997, idConsola: 'Player_Tigres', clubId: 4, posicion: 'DC'}, // Dummy player for Tigres
+            ]
+        };
+
+        // --- STATE MANAGEMENT ---
+        let currentPage = 'home';
+        let isAdminLoggedIn = false;
+        let currentAdminPage = null;
+
+        // --- DOM ELEMENTS ---
+        const mainContent = document.getElementById('main-content');
+        const modalContainer = document.getElementById('modal-container');
+        
+        // --- GENERIC CRUD FUNCTIONS ---
+        const crud = {
+            create: (collection, data) => { const newItem = { id: Date.now(), ...data }; db[collection].push(newItem); },
+            update: (collection, id, data) => { const index = db[collection].findIndex(item => item.id === id); if (index > -1) { db[collection][index] = { ...db[collection][index], ...data }; } },
+            delete: (collection, id) => { db[collection] = db[collection].filter(item => item.id !== id); }
+        };
+
+        // --- MODAL FUNCTIONS ---
+        function showModal(title, formHtml, onSave, maxWidth = 'max-w-lg') {
+            modalContainer.innerHTML = `<div id="form-modal" class="fixed inset-0 z-50 flex items-center justify-center modal-backdrop p-4"><div class="modal-content rounded-lg shadow-xl p-8 w-full ${maxWidth}"><h2 class="text-2xl font-bold mb-6 text-center text-red-500">${title}</h2><form id="modal-form">${formHtml}<div class="flex items-center justify-end mt-8"><button type="submit" class="btn-primary font-bold py-2 px-4 rounded-md">Guardar</button><button type="button" id="close-form-modal" class="btn-secondary font-bold py-2 px-4 rounded-md ml-4">Cancelar</button></div></form></div></div>`;
+            document.getElementById('modal-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const data = {};
+                // Asegurar que los arrays (como clubes) se manejen correctamente
+                for (const key of formData.keys()) {
+                    const values = formData.getAll(key);
+                    // Si el campo tiene múltiples valores (checkboxes), almacena el array. Si no, almacena el valor único.
+                    data[key] = values.length > 1 ? values : values[0];
+                    // Convertir números si es posible
+                    if (key.match(/id|ganados|empatados|perdidos|titulos|juegosJugados|goles|asistencias|clubId|score/i) && data[key] !== "") {
+                        data[key] = parseInt(data[key]) || data[key];
+                    }
+                }
+                onSave(data);
+                hideModal();
+            });
+            document.getElementById('close-form-modal').addEventListener('click', hideModal);
+        }
+        function hideModal() { modalContainer.innerHTML = ''; }
+        function showConfirmation(message, onConfirm) {
+            modalContainer.innerHTML = `<div id="confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center modal-backdrop"><div class="modal-content rounded-lg shadow-xl p-8 w-full max-w-sm"><p class="text-center mb-6">${message}</p><div class="flex justify-center"><button id="confirm-yes" class="btn-danger font-bold py-2 px-6 rounded-md">Sí, Eliminar</button><button id="confirm-no" class="btn-secondary font-bold py-2 px-6 rounded-md ml-4">No</button></div></div></div>`;
+            document.getElementById('confirm-yes').onclick = () => { onConfirm(); hideModal(); };
+            document.getElementById('confirm-no').onclick = hideModal;
+        }
+
+        // --- UTILITY FUNCTIONS ---
+        const getAllPlayers = () => {
+            return db.jugadores.map(j => ({
+                id: j.id,
+                idConsola: j.idConsola,
+                clubId: j.clubId,
+                clubNombre: db.clubes.find(c => c.id === j.clubId)?.nombre || 'Sin Club'
+            })).sort((a, b) => a.clubNombre.localeCompare(b.clubNombre));
+        };
+
+        function generatePlayerOptions(allPlayers, selectedId = null) {
+            let options = '<option value="">-- Seleccionar Jugador --</option>';
+            let currentClubName = '';
+            
+            allPlayers.forEach(player => {
+                if (player.clubNombre !== currentClubName) {
+                    if (currentClubName !== '') {
+                        options += '</optgroup>';
+                    }
+                    currentClubName = player.clubNombre;
+                    options += `<optgroup label="${currentClubName}">`;
+                }
+                const isSelected = selectedId && selectedId == player.id ? 'selected' : '';
+                options += `<option value="${player.id}" data-club-nombre="${player.clubNombre}" ${isSelected}>${player.idConsola}</option>`;
+            });
+
+            if (currentClubName !== '') {
+                options += '</optgroup>';
+            }
+
+            return options;
+        }
+
+
+        // --- LIGA ADMIN DETAIL FUNCTIONS ---
+
+        function renderLigaAdminDetail(ligaId) {
+            const liga = db.ligas.find(l => l.id === ligaId);
+            if (!liga) { currentAdminPage = 'ligas'; renderAdminSection(); return; } // Vuelve al listado si no se encuentra
+            
+            // Renderiza la tabla del calendario o el botón de generación
+            const scheduleHTML = liga.calendario && liga.calendario.length > 0 
+                ? renderScheduleTable(liga) 
+                : `<div class="card p-6 text-center mt-6"><p class="text-xl mb-4 text-red-400">El calendario de juegos aún no ha sido generado.</p><button class="btn-primary py-2 px-6 rounded-md" onclick="showGenerateScheduleModal(${liga.id})">Generar Calendario Ahora</button></div>`;
+
+            // Contenido de la vista de detalle de Liga
+            mainContent.innerHTML = `
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-red-500">${liga.nombre} (${liga.temporada})</h2>
+                    <button class="btn-secondary py-2 px-4 rounded-md" onclick="currentAdminPage = 'ligas'; renderAdminSection()">Volver a Ligas</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="card p-4 rounded-lg">
+                        <h3 class="font-bold text-xl mb-2">Clubes Participantes (${liga.equipos.length})</h3>
+                        <ul class="text-sm space-y-1">
+                            ${liga.equipos.map(e => `<li>- ${db.clubes.find(c => c.id == e.clubId)?.nombre || e.nombre}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="card p-4 rounded-lg col-span-2" id="calendar-options-card">
+                        <h3 class="font-bold text-xl mb-2">Opciones de Calendario</h3>
+                        ${liga.calendario && liga.calendario.length > 0 ? `
+                            <div class="flex justify-between items-center">
+                                <p class="text-green-500">Calendario generado. Total de juegos: ${liga.calendario.length}</p>
+                                <div>
+                                    <button class="btn-primary py-2 px-4 rounded-md text-xs mr-2" onclick="showGenerateScheduleModal(${liga.id})">Regenerar</button>
+                                    <button class="btn-danger py-2 px-4 rounded-md text-xs" onclick="clearSchedule(${liga.id})">Borrar Calendario</button>
+                                </div>
+                            </div>
+                        ` : `<p class="text-gray-400">Usa el botón "Generar Calendario Ahora" para empezar.</p>`}
+                    </div>
+                </div>
+                
+                <h3 class="text-2xl font-bold mb-4 border-b border-gray-700 pb-2">Juegos Programados</h3>
+                ${scheduleHTML}
+            `;
+        }
+
+        function renderScheduleTable(liga) {
+            // Agrupar juegos por jornada para mostrar
+            const gamesByJornada = liga.calendario.reduce((acc, game) => {
+                acc[game.jornada] = acc[game.jornada] || [];
+                acc[game.jornada].push(game);
+                return acc;
+            }, {});
+
+            let html = '<div class="space-y-4">';
+            
+            // Ordenar jornadas numéricamente
+            const jornadas = Object.keys(gamesByJornada).sort((a, b) => parseInt(a) - parseInt(b));
+
+            jornadas.forEach(jornada => {
+                const games = gamesByJornada[jornada];
+                
+                html += `
+                    <div class="card p-4 rounded-lg">
+                        <h4 class="text-xl font-bold text-red-400 mb-3">Jornada ${jornada}</h4>
+                        <div class="space-y-3">
+                            ${games.map(game => `
+                                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-gray-800 pb-2 last:border-b-0">
+                                    <span class="font-semibold w-full sm:w-1/3">${game.local} <span class="text-red-500 font-extrabold">${game.marcador}</span> ${game.visitante}</span>
+                                    <div class="w-full sm:w-1/3 text-left sm:text-center text-sm">
+                                        <span class="text-gray-400">${game.fecha || 'Sin Fecha'} @ ${game.hora || 'Sin Hora'}</span>
+                                        ${game.jugadorDelPartido ? `<span class="block text-red-500 font-semibold text-xs">MVP: ${game.jugadorDelPartido.nombre}</span>` : ''}
+                                    </div>
+                                    <div class="w-full sm:w-1/3 text-left sm:text-right mt-2 sm:mt-0">
+                                        <button class="btn-primary text-xs py-1 px-2 rounded-md" onclick="showEditGameStatsModal(${liga.id}, ${game.id})">Editar Resultado/Stats</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            return html;
+        }
+
+        function showEditGameStatsModal(ligaId, gameId) {
+            const liga = db.ligas.find(l => l.id === ligaId);
+            const game = liga.calendario.find(g => g.id === gameId);
+            
+            if (!game) return;
+
+            const allPlayers = getAllPlayers();
+
+            const [scoreLocal, scoreVisitante] = game.marcador.split('-').map(s => parseInt(s.trim()));
+            const gameDate = game.fecha || '';
+            const gameTime = game.hora || '19:00';
+            
+            // Player of the Match options: all players, grouped by club
+            const mvpOptions = generatePlayerOptions(allPlayers, game.jugadorDelPartido?.jugadorId);
+
+            // --- HTML BASE DEL MODAL ---
+            const formHtml = `
+                <div class="flex justify-between items-center mb-6 border-b border-red-900 pb-3">
+                    <h4 class="text-xl font-bold text-red-400">${game.local} vs ${game.visitante} (J${game.jornada})</h4>
+                    <span class="text-lg font-bold">${game.marcador}</span>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Sección de Fecha y Hora -->
+                    <div class="grid grid-cols-2 gap-4 border-b border-gray-700 pb-4">
+                        <div>
+                            <label for="game-date" class="block text-sm font-medium mb-1">Fecha</label>
+                            <input type="date" id="game-date" name="fecha" class="form-input w-full p-2 rounded-md" value="${gameDate}" required>
+                        </div>
+                        <div>
+                            <label for="game-time" class="block text-sm font-medium mb-1">Hora</label>
+                            <input type="time" id="game-time" name="hora" class="form-input w-full p-2 rounded-md" value="${gameTime}" required>
+                        </div>
+                    </div>
+
+                    <!-- Sección de Marcador -->
+                    <div class="border-b border-gray-700 pb-4">
+                        <h5 class="font-bold text-lg mb-2 text-center text-gray-300">MARCADOR FINAL</h5>
+                        <div class="flex justify-around items-center space-x-4">
+                            <div class="text-center">
+                                <label for="score-local" class="block text-sm font-medium mb-1 text-red-400">${game.local}</label>
+                                <input type="number" id="score-local" name="scoreLocal" min="0" class="form-input p-3 rounded-md text-center text-2xl w-24" value="${scoreLocal}" required>
+                            </div>
+                            <span class="text-3xl font-bold text-red-500">-</span>
+                            <div class="text-center">
+                                <label for="score-visitante" class="block text-sm font-medium mb-1 text-red-400">${game.visitante}</label>
+                                <input type="number" id="score-visitante" name="scoreVisitante" min="0" class="form-input p-3 rounded-md text-center text-2xl w-24" value="${scoreVisitante}" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sección Jugador del Partido -->
+                    <div class="border-b border-gray-700 pb-4">
+                        <label for="mvp" class="block text-lg font-bold mb-2 text-red-400">Jugador del Partido (MVP)</label>
+                        <select id="mvp" name="jugadorDelPartido" class="form-select w-full p-2 rounded-md">${mvpOptions}</select>
+                    </div>
+
+                    <!-- Sección de Goles y Asistencias -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Goles -->
+                        <div class="card p-4 rounded-lg border-red-500/50">
+                            <h5 class="font-bold text-xl mb-3 text-red-400">Goles Anotados</h5>
+                            <div id="goals-list" class="space-y-3 mb-4">
+                                <!-- Goals will be appended here -->
+                            </div>
+                            <button type="button" class="btn-secondary w-full py-2 rounded-md text-sm" onclick="addStatField('goals', '${game.local}', '${game.visitante}')">Añadir Gol</button>
+                        </div>
+
+                        <!-- Asistencias -->
+                        <div class="card p-4 rounded-lg border-red-500/50">
+                            <h5 class="font-bold text-xl mb-3 text-red-400">Asistencias</h5>
+                            <div id="assists-list" class="space-y-3 mb-4">
+                                <!-- Assists will be appended here -->
+                            </div>
+                            <button type="button" class="btn-secondary w-full py-2 rounded-md text-sm" onclick="addStatField('assists', '${game.local}', '${game.visitante}')">Añadir Asistencia</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Usamos un modal específico para poder inicializar la lógica dinámica
+            modalContainer.innerHTML = `<div id="stats-modal" class="fixed inset-0 z-50 flex items-center justify-center modal-backdrop p-4"><div class="modal-content rounded-lg shadow-xl p-8 w-full max-w-4xl"><h2 class="text-2xl font-bold mb-6 text-center text-red-500">Editar Stats de Juego</h2><form id="modal-stats-form">${formHtml}<div class="flex items-center justify-end mt-8"><button type="submit" class="btn-primary font-bold py-2 px-4 rounded-md">Guardar Resultados</button><button type="button" id="close-stats-modal" class="btn-secondary font-bold py-2 px-4 rounded-md ml-4">Cancelar</button></div></form></div></div>`;
+            
+            const modalForm = document.getElementById('modal-stats-form');
+            modalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveGameStats(ligaId, gameId, game);
+                hideModal();
+            });
+            document.getElementById('close-stats-modal').addEventListener('click', hideModal);
+
+            // Inicializar las listas de Goles y Asistencias
+            game.goles.forEach(stat => addStatField('goals', game.local, game.visitante, stat));
+            game.asistencias.forEach(stat => addStatField('assists', game.local, game.visitante, stat));
+        }
+
+        function addStatField(type, localTeam, visitorTeam, initialStat = { jugadorId: null, equipo: '' }) {
+            const listElementId = `${type}-list`;
+            const list = document.getElementById(listElementId);
+            if (!list) return;
+
+            const allPlayers = getAllPlayers();
+            const playerOptions = generatePlayerOptions(allPlayers, initialStat.jugadorId);
+            
+            const isGoal = type === 'goals';
+            const teamInputName = isGoal ? 'goal-team' : 'assist-team';
+            const playerIdInputName = isGoal ? 'goal-player-id' : 'assist-player-id';
+
+            const newField = document.createElement('div');
+            newField.className = 'flex items-center space-x-2';
+            newField.innerHTML = `
+                <select name="${teamInputName}" class="form-select p-2 rounded-md text-xs w-32 stat-team" required>
+                    <option value="">Equipo</option>
+                    <option value="${localTeam}" ${initialStat.equipo === localTeam ? 'selected' : ''}>${localTeam}</option>
+                    <option value="${visitorTeam}" ${initialStat.equipo === visitorTeam ? 'selected' : ''}>${visitorTeam}</option>
+                </select>
+                <select name="${playerIdInputName}" class="form-select p-2 rounded-md text-xs flex-grow stat-player-id" required>
+                    ${playerOptions}
+                </select>
+                <button type="button" class="btn-danger p-1 rounded-md text-xs" onclick="this.parentNode.remove()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            `;
+
+            list.appendChild(newField);
+        }
+
+        function saveGameStats(ligaId, gameId, currentGame) {
+            const modalForm = document.getElementById('modal-stats-form');
+            const data = new FormData(modalForm);
+
+            const scoreLocal = parseInt(data.get('scoreLocal'));
+            const scoreVisitante = parseInt(data.get('scoreVisitante'));
+            const newMarcador = `${scoreLocal}-${scoreVisitante}`;
+            
+            // Obtener Goles y Asistencias dinámicamente
+            const newGoals = [];
+            const newAssists = [];
+            
+            const goalTeams = data.getAll('goal-team');
+            const goalPlayerIds = data.getAll('goal-player-id');
+            const assistTeams = data.getAll('assist-team');
+            const assistPlayerIds = data.getAll('assist-player-id');
+            
+            // Procesar Goles
+            for (let i = 0; i < goalTeams.length; i++) {
+                const playerId = parseInt(goalPlayerIds[i]);
+                if (playerId) { // Solo si el jugador ID es válido
+                    const player = db.jugadores.find(j => j.id === playerId);
+                    if (player) {
+                        newGoals.push({
+                            jugadorId: playerId,
+                            jugador: player.idConsola,
+                            equipo: goalTeams[i]
+                        });
+                    }
+                }
+            }
+
+            // Procesar Asistencias
+            for (let i = 0; i < assistTeams.length; i++) {
+                const playerId = parseInt(assistPlayerIds[i]);
+                if (playerId) { // Solo si el jugador ID es válido
+                    const player = db.jugadores.find(j => j.id === playerId);
+                    if (player) {
+                        newAssists.push({
+                            jugadorId: playerId,
+                            jugador: player.idConsola,
+                            equipo: assistTeams[i]
+                        });
+                    }
+                }
+            }
+
+            // Procesar Jugador del Partido
+            const mvpId = parseInt(data.get('jugadorDelPartido'));
+            let newMvp = null;
+            if (mvpId) {
+                const mvpPlayer = db.jugadores.find(j => j.id === mvpId);
+                if (mvpPlayer) {
+                    newMvp = {
+                        jugadorId: mvpId,
+                        nombre: mvpPlayer.idConsola,
+                        equipo: db.clubes.find(c => c.id === mvpPlayer.clubId)?.nombre || 'N/A'
+                    };
+                }
+            }
+            
+            // Actualizar el objeto del juego
+            const updatedGameData = {
+                fecha: data.get('fecha'),
+                hora: data.get('hora'),
+                marcador: newMarcador,
+                goles: newGoals,
+                asistencias: newAssists,
+                jugadorDelPartido: newMvp
+            };
+
+            const liga = db.ligas.find(l => l.id === ligaId);
+            const gameIndex = liga.calendario.findIndex(g => g.id === gameId);
+            
+            if (gameIndex > -1) {
+                // Actualizar el juego en el calendario
+                liga.calendario[gameIndex] = { ...currentGame, ...updatedGameData };
+                
+                // Nota: En una aplicación real, aquí se actualizarían las estadísticas generales de la liga (goleadores, asistencias, tabla general)
+                
+                // Forzar re-renderizado
+                renderLigaAdminDetail(ligaId);
+            }
+        }
+
+        // ... (Resto de funciones: clearSchedule, showGenerateScheduleModal, generateSchedule) ...
+        function clearSchedule(ligaId) {
+            showConfirmation("¿Está seguro de que desea borrar todo el calendario? Esto es irreversible.", () => {
+                const liga = db.ligas.find(l => l.id === ligaId);
+                if(liga) {
+                    liga.calendario = [];
+                    renderLigaAdminDetail(ligaId);
+                }
+            });
+        }
+
+        function showGenerateScheduleModal(ligaId) {
+            const liga = db.ligas.find(l => l.id === ligaId);
+            if (!liga || liga.equipos.length < 2) {
+                showModal('Error', '<p class="text-red-500">Se necesitan al menos 2 clubes asignados a la liga para generar un calendario.</p>', () => {});
+                return;
+            }
+
+            const formHtml = `
+                <p class="mb-4 text-gray-300">Selecciona el formato del calendario para ${liga.nombre}:</p>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">Tipo de Jornada</label>
+                    <select name="tipoJornada" class="form-select w-full p-2 rounded-md">
+                        <option value="ida-vuelta" selected>Ida y Vuelta (Doble, todos juegan de local y visita)</option>
+                        <option value="ida">Solo Ida (Sencillo, todos juegan una vez)</option>
+                    </select>
+                </div>
+                <p class="text-xs text-gray-500">La generación automática solo crea los emparejamientos. Por favor, edita cada juego individualmente para asignar fechas y horas reales después.</p>
+            `;
+
+            showModal('Generar Calendario Automático', formHtml, (data) => {
+                generateSchedule(ligaId, data.tipoJornada);
+            });
+        }
+
+        // Algoritmo de generación de calendario (Método del Círculo)
+        function generateSchedule(ligaId, tipoJornada) {
+            const liga = db.ligas.find(l => l.id === ligaId);
+            if (!liga) return;
+
+            const teams = liga.equipos.map(e => ({ id: e.clubId, nombre: e.nombre }));
+            let games = [];
+            let gameIdCounter = (liga.calendario.reduce((maxId, game) => Math.max(maxId, game.id), 0) || 0) + 1;
+
+            // Manejar número impar de equipos: añadir un equipo "DESCANSO"
+            let teamsForDraw = [...teams];
+            if (teams.length % 2 !== 0) {
+                teamsForDraw.push({ id: 0, nombre: 'DESCANSO' });
+            }
+
+            const totalTeams = teamsForDraw.length;
+            const rounds = totalTeams - 1; // Número de jornadas para una vuelta
+
+            // --- Generación de la Ronda de Ida ---
+            for (let round = 1; round <= rounds; round++) {
+                
+                // Iterar sobre las parejas para la jornada actual
+                for (let i = 0; i < totalTeams / 2; i++) {
+                    const team1 = teamsForDraw[i];
+                    const team2 = teamsForDraw[totalTeams - 1 - i];
+
+                    // Solo programar si ninguno es el equipo "DESCANSO"
+                    if (team1.id !== 0 && team2.id !== 0) {
+                        
+                        let local, visitante;
+                        // Regla simple de alternancia para balancear localías:
+                        // Si el equipo fijo está jugando, su localía se alterna (index 0)
+                        if (i === 0) {
+                            if (round % 2 !== 0) { // Ronda impar: equipo fijo es local (teamsForDraw[0] vs teamsForDraw[totalTeams - 1])
+                                local = team1.nombre;
+                                visitante = team2.nombre;
+                            } else { // Ronda par: equipo fijo es visitante
+                                local = team2.nombre;
+                                visitante = team1.nombre;
+                            }
+                        } else {
+                            // Para el resto de partidos, se alterna la localía
+                            if (round % 2 !== 0) {
+                                local = team1.nombre;
+                                visitante = team2.nombre;
+                            } else {
+                                local = team2.nombre;
+                                visitante = team1.nombre;
+                            }
+                        }
+
+
+                        // Agregar el juego de la Ronda de Ida
+                        games.push({
+                            id: gameIdCounter++,
+                            jornada: round,
+                            fecha: '', // Placeholder
+                            hora: '', // Placeholder
+                            local: local,
+                            visitante: visitante,
+                            marcador: '0-0',
+                            goles: [],
+                            asistencias: [],
+                            jugadorDelPartido: null
+                        });
+                    }
+                }
+
+                // Rotar equipos (Método del Círculo): El equipo 0 se queda fijo
+                if (totalTeams > 1) {
+                    const rotatingPart = teamsForDraw.slice(1);
+                    const movedTeam = rotatingPart.pop();
+                    teamsForDraw = [teamsForDraw[0], movedTeam, ...rotatingPart];
+                }
+            }
+
+            // --- Generación de la Ronda de Vuelta (Opcional) ---
+            if (tipoJornada === 'ida-vuelta') {
+                const initialRounds = rounds;
+
+                // Copiar y voltear los juegos de la primera vuelta
+                games.forEach(game => {
+                    games.push({
+                        id: gameIdCounter++,
+                        jornada: game.jornada + initialRounds, // Jornada continua
+                        fecha: '', // Placeholder
+                        hora: '', // Placeholder
+                        local: game.visitante, // Volteado
+                        visitante: game.local,   // Volteado
+                        marcador: '0-0',
+                        goles: [],
+                        asistencias: [],
+                        jugadorDelPartido: null
+                    });
+                });
+            }
+
+            // Guardar el nuevo calendario
+            liga.calendario = games;
+            renderLigaAdminDetail(ligaId); // Re-renderizar la vista para mostrar el resultado
+
+            // Actualizar el mensaje de confirmación
+            const card = mainContent.querySelector('#calendar-options-card');
+            if (card) {
+                 card.innerHTML = `
+                    <h3 class="font-bold text-xl mb-2">Opciones de Calendario</h3>
+                    <p class="text-green-500 font-bold">✅ Calendario generado con éxito (${liga.calendario.length} juegos).</p>
+                    <p class="text-sm mt-2 text-red-400">¡IMPORTANTE! Por favor, usa el botón "Editar Resultado/Stats" en cada juego para asignar las fechas y horarios reales, y el marcador.</p>
+                    <div class="flex justify-end mt-4">
+                        <button class="btn-primary py-2 px-4 rounded-md text-xs mr-2" onclick="showGenerateScheduleModal(${liga.id})">Regenerar</button>
+                        <button class="btn-danger py-2 px-4 rounded-md text-xs" onclick="clearSchedule(${liga.id})">Borrar Calendario</button>
+                    </div>
+                `;
+            }
+        }
+
+
+        // --- RENDER PUBLIC PAGES ---
+        function renderHomePage() { mainContent.innerHTML = `<div class="card p-8 text-center rounded-lg"><h2 class="text-5xl font-extrabold mb-4 text-red-500 tracking-wider">BIENVENIDO A AIFV ESPORTS MEXICO</h2><p class="text-xl text-gray-300">La casa oficial de las competencias de esports más importantes de México.</p></div>`; }
+        function renderLigasPage() { mainContent.innerHTML = `<h2 class="text-4xl font-bold mb-6 border-b-4 border-red-500 pb-2">Ligas Disponibles</h2><div id="ligas-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${db.ligas.map(liga => `<div class="card p-6 rounded-lg cursor-pointer hover:border-red-400" onclick="renderLigaDetalle(${liga.id})"><img src="${liga.logo}" alt="Logo de ${liga.nombre}" class="w-24 h-24 mx-auto mb-4 rounded-full border-2 border-red-500"><h3 class="text-2xl font-bold text-center">${liga.nombre}</h3><p class="text-center text-gray-400">${liga.temporada}</p><span class="block text-center mt-2 text-xs font-semibold uppercase tracking-widest text-red-400">${liga.type || 'Liga'}</span></div>`).join('')}</div><div id="liga-detalle" class="mt-8"></div>`; }
+        function renderLigaDetalle(ligaId) { const liga = db.ligas.find(l => l.id === ligaId); const container = document.getElementById('liga-detalle'); if (!liga) { container.innerHTML = `<p class="text-red-500">Liga no encontrada.</p>`; return; } const equiposOrdenados = [...liga.equipos].sort((a,b) => b.pts - a.pts); container.innerHTML = `<h3 class="text-3xl font-bold mb-6 text-center text-red-500">${liga.nombre} - ${liga.temporada}</h3><div class="grid grid-cols-1 lg:grid-cols-3 gap-8"><div class="lg:col-span-2"><h4 class="text-2xl font-bold mb-4">Tabla General</h4><div class="overflow-x-auto card rounded-lg p-2"><table class="min-w-full text-sm"> <thead class="bg-red-900/50"><tr><th class="p-3 text-left">Pos</th><th class="p-3 text-left">Club</th><th class="p-3 text-center">PJ</th><th class="p-3 text-center">G</th><th class="p-3 text-center">E</th><th class="p-3 text-center">P</th><th class="p-3 text-center">GF</th><th class="p-3 text-center">GC</th><th class="p-3 text-center">PTS</th></tr></thead><tbody>${equiposOrdenados.map((eq, index) => ` <tr class="border-b border-gray-700"><td class="p-3 font-bold">${index + 1}</td><td class="p-3 font-semibold cursor-pointer hover:text-red-400" onclick="renderClubDetalleEnLiga(${liga.id}, ${eq.clubId})">${eq.nombre}</td><td class="p-3 text-center">${eq.pj}</td><td class="p-3 text-center">${eq.g}</td><td class="p-3 text-center">${eq.e}</td><td class="p-3 text-center">${eq.p}</td><td class="p-3 text-center">${eq.gf}</td><td class="p-3 text-center">${eq.gc}</td><td class="p-3 text-center font-bold text-red-400">${eq.pts}</td></tr>`).join('')}</tbody></table></div><div id="club-detalle-en-liga" class="mt-8"></div></div><div><div class="card rounded-lg p-4 mb-6"><h4 class="text-xl font-bold mb-3 text-center">Líderes de Goleo</h4><ul>${liga.goleadores.map(g => ` <li class="flex justify-between items-center p-2 border-b border-gray-700"><span>${g.nombre} <small>(${g.equipo})</small></span><span class="font-bold text-red-400">${g.goles}</span></li>`).join('')}</ul></div><div class="card rounded-lg p-4"><h4 class="text-xl font-bold mb-3 text-center">Líderes de Asistencias</h4><ul>${liga.asistencias.map(a => ` <li class="flex justify-between items-center p-2 border-b border-gray-700"><span>${a.nombre} <small>(${a.equipo})</small></span><span class="font-bold text-red-400">${a.asistencias}</span></li>`).join('')}</ul></div></div></div><div class="mt-10"><h4 class="text-2xl font-bold mb-4">Calendario y Resultados</h4>${liga.calendario.map(juego => ` <div class="card p-4 mb-4 rounded-lg"><div class="flex justify-between items-center mb-2"><span class="text-gray-400">Jornada ${juego.jornada} - ${juego.fecha} ${juego.hora ? '@ ' + juego.hora : ''}</span></div><div class="text-center"><span class="text-2xl font-bold">${juego.local}</span><span class="mx-4 text-3xl font-bold text-red-500">${juego.marcador}</span><span class="text-2xl font-bold">${juego.visitante}</span></div><div class="text-xs text-center mt-2 text-gray-400">${juego.goles.length > 0 ? `<strong>Goles:</strong> ${juego.goles.map(g => `${g.jugador} (${g.equipo})`).join(', ')}` : ''} ${juego.asistencias.length > 0 ? `<br><strong>Asistencias:</strong> ${juego.asistencias.map(a => `${a.jugador} (${a.equipo})`).join(', ')}` : ''} ${juego.jugadorDelPartido ? `<br><strong>MVP:</strong> ${juego.jugadorDelPartido.nombre} (${juego.jugadorDelPartido.equipo})` : ''}</div></div>`).join('')}</div>`; container.scrollIntoView({ behavior: 'smooth' }); }
+        
+        function renderClubDetalleEnLiga(ligaId, clubId) { 
+            const club = db.clubes.find(c => c.id == clubId); 
+            const liga = db.ligas.find(l => l.id == ligaId); 
+            if (!club || !liga) return; 
+            const container = document.getElementById('club-detalle-en-liga'); 
+            const jugadoresDelClub = db.jugadores.filter(j => j.clubId == clubId); 
+            container.innerHTML = `<div class="card p-4 rounded-lg"><div class="flex items-center mb-4"><img src="${club.logo}" alt="Logo" class="w-16 h-16 mr-4 rounded-full"><h3 class="text-2xl font-bold text-red-400">${club.nombre}</h3></div><div class="overflow-x-auto"><table class="min-w-full text-xs"><thead><tr class="border-b border-gray-700"><th class="p-2 text-left">Jugador (ID Consola)</th><th class="p-2 text-center">Pos</th><th class="p-2 text-center">Goles</th><th class="p-2 text-center">Asist.</th></tr></thead><tbody>${jugadoresDelClub.map(jugador => { 
+                const goles = liga.goleadores.find(g => g.jugadorId == jugador.id)?.goles || 0; 
+                const asistencias = liga.asistencias.find(a => a.jugadorId == jugador.id)?.asistencias || 0; 
+                return `<tr class="hover:bg-gray-800/50"><td class="p-2">${jugador.idConsola}</td><td class="p-2 text-center">${jugador.posicion}</td><td class="p-2 text-center">${goles}</td><td class="p-2 text-center">${asistencias}</td></tr>`; 
+            }).join('')}</tbody></table></div></div>`; 
+            container.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
+        }
+
+        function renderMejoresEquiposPage() { mainContent.innerHTML = `<h2 class="text-4xl font-bold mb-6 border-b-4 border-red-500 pb-2">Mejores Equipos Históricos</h2><div class="overflow-x-auto card rounded-lg p-2"><table class="min-w-full text-sm text-left"><thead class="bg-red-900/50"><tr><th class="p-3">Club</th><th class="p-3 text-center">Ganados</th><th class="p-3 text-center">Empatados</th><th class="p-3 text-center">Perdidos</th><th class="p-3 text-center">Títulos</th></tr></thead><tbody>${db.mejoresEquipos.map(eq => `<tr class="border-b border-gray-700 hover:bg-gray-800/50"><td class="p-3 font-semibold flex items-center"><img src="${eq.logo}" alt="Logo" class="w-8 h-8 mr-4 rounded-full">${eq.nombre}</td><td class="p-3 text-center">${eq.ganados}</td><td class="p-3 text-center">${eq.empatados}</td><td class="p-3 text-center">${eq.perdidos}</td><td class="p-3 text-center font-bold text-red-400">${eq.titulos}</td></tr>`).join('')}</tbody></table></div>`; }
+        function renderMejoresJugadoresPage() { mainContent.innerHTML = `<h2 class="text-4xl font-bold mb-6 border-b-4 border-red-500 pb-2">Mejores Jugadores Históricos</h2><div class="overflow-x-auto card rounded-lg p-2"><table class="min-w-full text-sm text-left"><thead class="bg-red-900/50"><tr><th class="p-3">ID Consola</th><th class="p-3 text-center">Plataforma</th><th class="p-3 text-center">Juegos</th><th class="p-3 text-center">Goles</th><th class="p-3 text-center">Asistencias</th><th class="p-3 text-center">Títulos</th></tr></thead><tbody>${db.mejoresJugadores.map(p => `<tr class="border-b border-gray-700 hover:bg-gray-800/50"><td class="p-3 font-semibold">${p.idConsola}</td><td class="p-3 text-center">${p.plataforma}</td><td class="p-3 text-center">${p.juegosJugados}</td><td class="p-3 text-center">${p.asistencias}</td><td class="p-3 text-center font-bold text-red-400">${p.titulos}</td></tr>`).join('')}</tbody></table></div>`; }
+        function renderConvocadosPage() { mainContent.innerHTML = `<h2 class="text-4xl font-bold mb-6 border-b-4 border-red-500 pb-2">Jugadores Convocados</h2><div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">${db.convocados.map(p => `<div class="card p-4 text-center rounded-lg"><p class="text-lg font-bold">${p.idConsola}</p><p class="text-red-400 font-semibold">${p.posicion}</p></div>`).join('')}</div>`; }
+        function renderNoticiasPage() { mainContent.innerHTML = `<h2 class="text-4xl font-bold mb-6 border-b-4 border-red-500 pb-2">Últimas Noticias</h2><div class="space-y-8">${db.noticias.map(n => `<div class="card p-6 rounded-lg"><h3 class="text-2xl font-bold text-red-400">${n.titulo}</h3><p class="text-md text-gray-300 mb-2">${n.subtitulo}</p><p class="text-xs text-gray-500 mb-4">Por: ${n.autor} | Club: ${n.club}</p><p class="text-gray-200">${n.nota}</p></div>`).join('')}</div>`; }
+
+        // --- RENDER ADMIN PAGES ---
+        function renderAdminPanel() {
+            if (!isAdminLoggedIn) { showPage('home'); return; }
+            mainContent.innerHTML = `<h2 class="text-4xl font-bold mb-6 border-b-4 border-red-500 pb-2">Panel de Administración</h2><p class="mb-8">Bienvenido, PLMX. Desde aquí puedes gestionar todo el contenido del sitio web.</p><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="admin-menu"><div class="card p-4 rounded-lg"><h3 class="text-xl font-bold mb-2 text-red-400">Gestionar Ligas</h3><p class="text-sm mb-4">Crear y administrar ligas y temporadas.</p><button data-adminpage="ligas" class="btn-primary w-full py-2 rounded-md">Administrar</button></div><div class="card p-4 rounded-lg"><h3 class="text-xl font-bold mb-2 text-red-400">Gestionar Clubes de Liga</h3><p class="text-sm mb-4">Añadir o editar clubes para las ligas.</p><button data-adminpage="clubes" class="btn-primary w-full py-2 rounded-md">Administrar</button></div><div class="card p-4 rounded-lg"><h3 class="text-xl font-bold mb-2 text-red-400">Gestionar Jugadores</h3><p class="text-sm mb-4">Añadir, editar y asignar jugadores a clubes.</p><button data-adminpage="jugadores" class="btn-primary w-full py-2 rounded-md">Administrar</button></div><div class="card p-4 rounded-lg"><h3 class="text-xl font-bold mb-2 text-red-400">Gestionar Mejores Equipos</h3><p class="text-sm mb-4">Editar la lista de equipos históricos.</p><button data-adminpage="mejoresEquipos" class="btn-primary w-full py-2 rounded-md">Administrar</button></div><div class="card p-4 rounded-lg"><h3 class="text-xl font-bold mb-2 text-red-400">Gestionar Mejores Jugadores</h3><p class="text-sm mb-4">Editar la lista de jugadores históricos.</p><button data-adminpage="mejoresJugadores" class="btn-primary w-full py-2 rounded-md">Administrar</button></div><div class="card p-4 rounded-lg"><h3 class="text-xl font-bold mb-2 text-red-400">Gestionar Convocados</h3><p class="text-sm mb-4">Actualizar la lista de convocados.</p><button data-adminpage="convocados" class="btn-primary w-full py-2 rounded-md">Administrar</button></div><div class="card p-4 rounded-lg"><h3 class="text-xl font-bold mb-2 text-red-400">Publicar Noticias</h3><p class="text-sm mb-4">Crear y editar noticias para la comunidad.</p><button data-adminpage="noticias" class="btn-primary w-full py-2 rounded-md">Administrar</button></div></div><div class="mt-8 text-center"><button id="admin-logout-btn" class="btn-danger font-bold py-2 px-6 rounded-md">Cerrar Sesión</button></div>`;
+            document.getElementById('admin-logout-btn').addEventListener('click', () => { isAdminLoggedIn = false; showPage('home'); });
+            document.getElementById('admin-menu').addEventListener('click', (e) => { if(e.target.matches('button')) { currentAdminPage = e.target.dataset.adminpage; renderAdminSection(); }});
+        }
+
+        function renderAdminSection() {
+            const config = adminConfigs[currentAdminPage]; if (!config) return; const items = db[config.collection];
+            
+            // Si estamos en la página de ligas, el botón "Crear Nuevo" debe tener la lógica de onSave.
+            // Para el resto, se usa el CRUD genérico.
+            mainContent.innerHTML = `<div class="flex justify-between items-center mb-6"><h2 class="text-3xl font-bold">${config.title}</h2><div><button class="btn-primary py-2 px-4 rounded-md" id="add-new-item">Crear Nuevo</button><button class="btn-secondary py-2 px-4 rounded-md" onclick="renderAdminPanel()">Volver</button></div></div><div class="overflow-x-auto card rounded-lg p-2"><table class="min-w-full text-sm text-left"><thead class="bg-red-900/50"><tr>${config.headers.map(h => `<th class="p-3">${h}</th>`).join('')}<th class="p-3">Acciones</th></tr></thead><tbody>${items.map(item => `<tr class="border-b border-gray-700 hover:bg-gray-800/50">${config.fields.map(fieldConfig => { const value = item[fieldConfig.key]; const content = fieldConfig.render ? fieldConfig.render(value, item) : (value || ''); return `<td class="p-3">${content}</td>`; }).join('')}<td class="p-3">${(config.collection === 'ligas' ? `<button class="btn-primary text-xs py-1 px-2 rounded-md mr-2" onclick="renderLigaAdminDetail(${item.id})">Administrar</button>` : `<button class="btn-secondary text-xs py-1 px-2 rounded-md mr-2" onclick="editItem('${config.collection}', ${item.id})">Editar</button>`)}<button class="btn-danger text-xs py-1 px-2 rounded-md" onclick="deleteItem('${config.collection}', ${item.id})">Eliminar</button></td></tr>`).join('')}</tbody></table></div>`;
+            
+            // Asignar el listener de crear
+            document.getElementById('add-new-item').addEventListener('click', () => createItem(config.collection));
+        }
+
+        function createItem(collection) { const config = adminConfigs[collection]; if (!config) return; showModal(`Crear ${config.singular}`, config.formHtml(), (data) => { if (config.onSave) { config.onSave(data, null); } else { crud.create(collection, data); renderAdminSection(); } }); }
+        function editItem(collection, id) { const config = adminConfigs[collection]; if (!config) return; const item = db[collection].find(i => i.id === id); showModal(`Editar ${config.singular}`, config.formHtml(item), (data) => { if (config.onSave) { config.onSave(data, item); } else { crud.update(collection, id, data); renderAdminSection(); } }); }
+        function deleteItem(collection, id) { showConfirmation("¿Estás seguro de que quieres eliminar este elemento?", () => { crud.delete(collection, id); renderAdminSection(); }); }
+        
+        const adminConfigs = {
+            ligas: {
+                collection: 'ligas', title: 'Gestionar Ligas', singular: 'Liga',
+                headers: ['ID', 'Nombre', 'Temporada', 'Tipo'], fields: [{key: 'id'}, {key: 'nombre'}, {key: 'temporada'}, {key: 'type'}],
+                formHtml: (item = {}) => {
+                    // Mapea los IDs de los clubes ya asignados para el formulario
+                    const assignedClubIds = item.equipos ? item.equipos.map(e => e.clubId) : [];
+                    const clubsCheckboxes = db.clubes.map(club => `<div><label class="flex items-center space-x-2"><input type="checkbox" name="clubes" value="${club.id}" ${assignedClubIds.includes(club.id) ? 'checked' : ''} class="form-input accent-red-500"><span>${club.nombre}</span></label></div>`).join('');
+                    return `<input type="text" name="nombre" placeholder="Nombre de la Liga" class="form-input w-full p-2 mb-4 rounded-md" value="${item.nombre || ''}" required>
+                            <input type="text" name="temporada" placeholder="Temporada" class="form-input w-full p-2 mb-4 rounded-md" value="${item.temporada || ''}" required>
+                            <input type="text" name="logo" placeholder="URL del Logo" class="form-input w-full p-2 mb-4 rounded-md" value="${item.logo || ''}" required>
+                            <label class="block text-sm font-medium mb-2">Tipo de Torneo</label>
+                            <select name="type" class="form-select w-full p-2 mb-4 rounded-md"><option value="Liga" ${item.type === 'Liga' ? 'selected' : ''}>Liga</option><option value="Eliminatoria" ${item.type === 'Eliminatoria' ? 'selected' : ''}>Eliminatoria</option></select>
+                            <label class="block text-sm font-medium mb-2">Asignar Clubes Participantes</label>
+                            <div class="grid grid-cols-2 gap-2 p-2 border border-gray-700 rounded-md max-h-40 overflow-y-auto">${clubsCheckboxes}</div>`;
+                },
+                onSave: (data, item) => {
+                    const selectedClubIds = Array.isArray(data.clubes) ? data.clubes.map(id => parseInt(id)) : (data.clubes ? [parseInt(data.clubes)] : []);
+                    
+                    const newEquipos = selectedClubIds.map(clubId => {
+                        const club = db.clubes.find(c => c.id == clubId);
+                        const existingEquipo = item?.equipos?.find(e => e.clubId == clubId);
+                        // Conserva las estadísticas existentes, si no existen, inicializa a 0
+                        return existingEquipo || { clubId: clubId, nombre: club.nombre, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 };
+                    });
+
+                    // Si es una edición, elimina equipos desmarcados
+                    if (item) {
+                        const filteredEquipos = item.equipos.filter(e => selectedClubIds.includes(e.clubId));
+                        
+                        // Combinar los equipos filtrados con los nuevos (asegurando que los existentes se actualicen)
+                        const finalEquiposMap = new Map();
+                        [...filteredEquipos, ...newEquipos].forEach(equipo => {
+                            if (!finalEquiposMap.has(equipo.clubId)) {
+                                finalEquiposMap.set(equipo.clubId, equipo);
+                            }
+                        });
+                        
+                        const finalData = { nombre: data.nombre, temporada: data.temporada, logo: data.logo, type: data.type, equipos: Array.from(finalEquiposMap.values()) };
+                        crud.update('ligas', item.id, { ...item, ...finalData }); 
+                    } else { 
+                        // Creación de nueva liga
+                        const finalData = { nombre: data.nombre, temporada: data.temporada, logo: data.logo, type: data.type, equipos: newEquipos };
+                        crud.create('ligas', { ...finalData, goleadores: [], asistencias: [], calendario: [] }); 
+                    }
+
+                    renderAdminSection();
+                }
+            },
+            clubes: {
+                collection: 'clubes', title: 'Gestionar Clubes de Liga', singular: 'Club',
+                headers: ['ID', 'Nombre'], fields: [{key: 'id'}, {key: 'nombre'}],
+                formHtml: (item = {}) => `<input type="text" name="nombre" placeholder="Nombre del Club" class="form-input w-full p-2 mb-4 rounded-md" value="${item.nombre || ''}" required><input type="text" name="logo" placeholder="URL del Logo" class="form-input w-full p-2 rounded-md" value="${item.logo || ''}">`
+            },
+            mejoresEquipos: {
+                collection: 'mejoresEquipos', title: 'Gestionar Mejores Equipos', singular: 'Equipo Histórico',
+                headers: ['Nombre', 'Ganados', 'Títulos'], fields: [{key:'nombre'}, {key:'ganados'}, {key:'titulos'}],
+                formHtml: (item = {}) => `<input type="text" name="nombre" placeholder="Nombre" class="form-input w-full p-2 mb-4 rounded-md" value="${item.nombre || ''}"><input type="number" name="ganados" placeholder="Ganados" class="form-input w-full p-2 mb-4 rounded-md" value="${item.ganados || ''}"><input type="number" name="empatados" placeholder="Empatados" class="form-input w-full p-2 mb-4 rounded-md" value="${item.empatados || ''}"><input type="number" name="perdidos" placeholder="Perdidos" class="form-input w-full p-2 mb-4 rounded-md" value="${item.perdidos || ''}"><input type="number" name="titulos" placeholder="Títulos" class="form-input w-full p-2 mb-4 rounded-md" value="${item.titulos || ''}"><input type="text" name="logo" placeholder="URL del Logo" class="form-input w-full p-2 rounded-md" value="${item.logo || ''}">`
+            },
+            mejoresJugadores: {
+                collection: 'mejoresJugadores', title: 'Gestionar Mejores Jugadores', singular: 'Jugador Histórico',
+                headers: ['ID Consola', 'Goles', 'Títulos'], fields: [{key:'idConsola'}, {key:'goles'}, {key:'titulos'}],
+                formHtml: (item = {}) => `<input type="text" name="idConsola" placeholder="ID Consola" class="form-input w-full p-2 mb-4 rounded-md" value="${item.idConsola || ''}"><input type="text" name="plataforma" placeholder="Plataforma" class="form-input w-full p-2 mb-4 rounded-md" value="${item.plataforma || ''}"><input type="number" name="juegosJugados" placeholder="Juegos Jugados" class="form-input w-full p-2 mb-4 rounded-md" value="${item.juegosJugados || ''}"><input type="number" name="goles" placeholder="Goles" class="form-input w-full p-2 mb-4 rounded-md" value="${item.goles || ''}"><input type="number" name="asistencias" placeholder="Asistencias" class="form-input w-full p-2 mb-4 rounded-md" value="${item.asistencias || ''}"><input type="number" name="titulos" placeholder="Títulos" class="form-input w-full p-2 rounded-md" value="${item.titulos || ''}">`
+            },
+            convocados: {
+                collection: 'convocados', title: 'Gestionar Convocados', singular: 'Convocado',
+                headers: ['ID Consola', 'Posición'], fields: [{key:'idConsola'}, {key:'posicion'}],
+                formHtml: (item = {}) => `<input type="text" name="idConsola" placeholder="ID Consola" class="form-input w-full p-2 mb-4 rounded-md" value="${item.idConsola || ''}"><input type="text" name="posicion" placeholder="Posición (GK, DFI, etc.)" class="form-input w-full p-2 rounded-md" value="${item.posicion || ''}">`
+            },
+            noticias: {
+                collection: 'noticias', title: 'Gestionar Noticias', singular: 'Noticia',
+                headers: ['Título', 'Autor', 'Club'], fields: [{key:'titulo'}, {key:'autor'}, {key:'club'}],
+                formHtml: (item = {}) => `<input type="text" name="titulo" placeholder="Título" class="form-input w-full p-2 mb-4 rounded-md" value="${item.titulo || ''}"><input type="text" name="subtitulo" placeholder="Subtítulo" class="form-input w-full p-2 mb-4 rounded-md" value="${item.subtitulo || ''}"><input type="text" name="autor" placeholder="Autor" class="form-input w-full p-2 mb-4 rounded-md" value="${item.autor || ''}"><input type="text" name="club" placeholder="Club" class="form-input w-full p-2 mb-4 rounded-md" value="${item.club || ''}"><textarea name="nota" placeholder="Contenido de la noticia" class="form-textarea w-full p-2 rounded-md" rows="5">${item.nota || ''}</textarea>`
+            },
+            jugadores: {
+                collection: 'jugadores', title: 'Gestionar Jugadores de Liga', singular: 'Jugador',
+                headers: ['ID Consola', 'Posición', 'Club Asignado'], 
+                fields: [{key: 'idConsola'}, {key: 'posicion'},{key: 'clubId', render: (clubId) => { const club = db.clubes.find(c => c.id == clubId); return club ? club.nombre : '<span class="text-gray-500">Sin asignar</span>'; }}],
+                formHtml: (item = {}) => {
+                    const clubsOptions = db.clubes.map(club => `<option value="${club.id}" ${item.clubId == club.id ? 'selected' : ''}>${club.nombre}</option>`).join('');
+                    return `<input type="text" name="idConsola" placeholder="ID Consola" class="form-input w-full p-2 mb-4 rounded-md" value="${item.idConsola || ''}" required>
+                            <input type="text" name="posicion" placeholder="Posición" class="form-input w-full p-2 mb-4 rounded-md" value="${item.posicion || ''}" required>
+                            <label class="block text-sm font-medium mb-2">Asignar Club</label>
+                            <select name="clubId" class="form-select w-full p-2 rounded-md"><option value="">-- Sin Club --</option>${clubsOptions}</select>`
+                }
+            }
+        };
+
+        // --- ROUTING & NAVIGATION ---
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const adminLoginModal = document.getElementById('admin-login-modal');
+        const adminLoginForm = document.getElementById('admin-login-form');
+        const closeLoginModalBtn = document.getElementById('close-login-modal');
+        
+        function showPage(page) {
+            if (page === 'admin' && !isAdminLoggedIn) { adminLoginModal.classList.remove('hidden'); adminLoginModal.classList.add('flex'); return; }
+            currentPage = page; navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.page === page));
+            const pageRenderers = { home: renderHomePage, ligas: renderLigasPage, 'mejores-equipos': renderMejoresEquiposPage, 'mejores-jugadores': renderMejoresJugadoresPage, convocados: renderConvocadosPage, noticias: renderNoticiasPage, admin: renderAdminPanel, };
+            (pageRenderers[page] || pageRenderers.home)(); window.scrollTo(0, 0);
+        }
+
+        // --- EVENT LISTENERS ---
+        navButtons.forEach(button => button.addEventListener('click', (e) => showPage(e.target.dataset.page)));
+        
+        // Admin Login: User='PLMX', Pass='123456' o 'PLMX2026'
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (document.getElementById('username').value === 'PLMX' && ['PLMX2026', '123456'].includes(document.getElementById('password').value)) {
+                isAdminLoggedIn = true; adminLoginModal.classList.add('hidden'); document.getElementById('login-error').classList.add('hidden'); showPage('admin');
+            } else { document.getElementById('login-error').classList.remove('hidden'); }
+        });
+        
+        closeLoginModalBtn.addEventListener('click', () => adminLoginModal.classList.add('hidden'));
+        document.getElementById('mobile-menu-button').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+        
+        // Initial page load
+        document.addEventListener('DOMContentLoaded', () => showPage('home'));
+    </script>
+</body>
+</html>
